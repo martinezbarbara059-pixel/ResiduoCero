@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residuo Cero</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+            color: #263238;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            font-size: 35px;
+        }
+
+        header p {
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        h2 {
+            color: #1b5e20;
+            margin-bottom: 20px;
+            border-left: 5px solid #2e7d32;
+            padding-left: 12px;
+        }
+
+        .pasos,
+        .beneficios,
+        .codigos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .tarjeta,
+        .codigo,
+        .beneficio {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .tarjeta {
+            text-align: center;
+        }
+
+        .numero {
+            width: 35px;
+            height: 35px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: #1b5e20;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .botones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            filter: brightness(.95);
+        }
+
+        .botones button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .organico {
+            background: #43a047;
+            color: white;
+        }
+
+        .reciclable {
+            background: #1e88e5;
+            color: white;
+        }
+
+        .no-reciclable {
+            background: #546e7a;
+            color: white;
+        }
+
+        .formulario {
+            margin-top: 15px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .registrar,
+        .imprimir {
+            width: 100%;
+            background: #1b5e20;
+            color: white;
+            font-weight: bold;
+        }
+
+        .mensaje {
+            display: none;
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .estadistica {
+            padding: 15px 5px;
+            text-align: center;
+            color: white;
+            border-radius: 7px;
+        }
+
+        .estadistica h3 {
+            font-size: 14px;
+        }
+
+        .cantidad {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .barra {
+            margin-bottom: 15px;
+        }
+
+        .barra-texto {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .fondo-barra {
+            height: 14px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .relleno {
+            height: 100%;
+            width: 0%;
+            transition: width .4s;
+        }
+
+        .resultado {
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .reiniciar {
+            background: #e53935;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #1b5e20;
+            color: white;
+        }
+
+        .codigo {
+            text-align: center;
+        }
+
+        .qr {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .qr img {
+            max-width: 100%;
+        }
+
+        .beneficio {
+            border-top: 4px solid #2e7d32;
+        }
+
+        footer {
+            background: #263238;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 28px;
+            }
+
+            .estadisticas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            header,
+            footer,
+            .container section:not(#seccionQR),
+            .imprimir {
+                display: none;
+            }
+
+            #seccionQR {
+                display: block;
+            }
+
+            .codigo {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>♻️ RESIDUO CERO</h1>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2>¿Cómo funciona el sistema?</h2>
+
+            <div class="pasos">
+                <div class="tarjeta">
+                    <div class="numero">1</div>
+                    <h3>3 Contenedores</h3>
+                    <p>Separaciòn de los residuos orgánicos, reciclables y no reciclables.</p>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="numero">2</div>
+                    <h3>Códigos QR</h3>
+                    <p>Cada contenedor tiene un código QR diferente.</p>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="numero">3</div>
+                    <h3>Registro</h3>
+                    <p>Los estudiantes escanean el código y registran el residuo.</p>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="numero">4</div>
+                    <h3>Control</h3>
+                    <p>Se guarda la cantidad de residuos que se van recolectando.</p>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="numero">5</div>
+                    <h3>Resultados</h3>
+                    <p>Se revisan los resultados al final de cada semana.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Registro y resultados semanales</h2>
+
+            <div class="panel">
+                <div>
+                    <h3>1. Seleccionar contenedor</h3>
+                    <p>Elige el contenedor que se escaneó:</p>
+
+                    <div class="botones">
+                        <button class="organico" type="button" onclick="seleccionarContenedor('Orgánicos')">
+                            🍏 Orgánicos <span>QR #01</span>
+                        </button>
+
+                        <button class="reciclable" type="button" onclick="seleccionarContenedor('Inorgánicos Reciclables')">
+                            ♻️ Reciclables <span>QR #02</span>
+                        </button>
+
+                        <button class="no-reciclable" type="button" onclick="seleccionarContenedor('No Reciclables')">
+                            🗑️ No Reciclables <span>QR #03</span>
+                        </button>
+                    </div>
+
+                    <form id="formulario" class="formulario">
+                        <div class="campo">
+                            <label for="contenedor">Contenedor:</label>
+                            <select id="contenedor">
+                                <option value="Orgánicos">Orgánicos</option>
+                                <option value="Inorgánicos Reciclables">Inorgánicos Reciclables</option>
+                                <option value="No Reciclables">No Reciclables</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="residuo">Residuo depositado:</label>
+                            <input type="text" id="residuo" placeholder="Ej. Botella de plástico" maxlength="100" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="peso">Peso estimado (gramos):</label>
+                            <input type="number" id="peso" min="1" max="50000" required>
+                        </div>
+
+                        <button type="submit" class="registrar">Registrar residuo</button>
+                    </form>
+
+                    <p id="mensaje" class="mensaje" role="status"></p>
+                </div>
+
+                <div>
+                    <h3>2. Residuos recolectados</h3>
+
+                    <div class="estadisticas">
+                        <div class="estadistica organico">
+                            <h3>Orgánicos</h3>
+                            <div class="cantidad" id="totalOrganico">0 kg</div>
+                        </div>
+
+                        <div class="estadistica reciclable">
+                            <h3>Reciclables</h3>
+                            <div class="cantidad" id="totalReciclable">0 kg</div>
+                        </div>
+
+                        <div class="estadistica no-reciclable">
+                            <h3>No reciclables</h3>
+                            <div class="cantidad" id="totalNoReciclable">0 kg</div>
+                        </div>
+                    </div>
+
+                    <div class="barra">
+                        <div class="barra-texto">
+                            <span>Orgánicos</span>
+                            <span id="porcentajeOrganico">0%</span>
+                        </div>
+                        <div class="fondo-barra">
+                            <div class="relleno organico" id="barraOrganico"></div>
+                        </div>
+                    </div>
+
+                    <div class="barra">
+                        <div class="barra-texto">
+                            <span>Reciclables</span>
+                            <span id="porcentajeReciclable">0%</span>
+                        </div>
+                        <div class="fondo-barra">
+                            <div class="relleno reciclable" id="barraReciclable"></div>
+                        </div>
+                    </div>
+
+                    <div class="barra">
+                        <div class="barra-texto">
+                            <span>No reciclables</span>
+                            <span id="porcentajeNoReciclable">0%</span>
+                        </div>
+                        <div class="fondo-barra">
+                            <div class="relleno no-reciclable" id="barraNoReciclable"></div>
+                        </div>
+                    </div>
+
+                    <div class="resultado" id="resultadoMayor">
+                        Todavía no hay registros esta semana.
+                    </div>
+
+                    <button class="reiniciar" type="button" onclick="reiniciarSemana()">
+                        Reiniciar registros de esta semana
+                    </button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Últimos registros</h3>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha y hora</th>
+                            <th>Contenedor</th>
+                            <th>Residuo</th>
+                            <th>Peso</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historial"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="seccionQR">
+            <h2>Códigos QR de los contenedores</h2>
+            <p>Escanea el código para abrir el registro correspondiente a cada contenedor.</p>
+
+            <div class="codigos">
+                <div class="codigo">
+                    <div class="qr" id="qr1"></div>
+                    <h3>🍏 Orgánicos</h3>
+                    <p>QR #01</p>
+                </div>
+
+                <div class="codigo">
+                    <div class="qr" id="qr2"></div>
+                    <h3>♻️ Reciclables</h3>
+                    <p>QR #02</p>
+                </div>
+
+                <div class="codigo">
+                    <div class="qr" id="qr3"></div>
+                    <h3>🗑️ No reciclables</h3>
+                    <p>QR #03</p>
+                </div>
+            </div>
+
+            <button class="imprimir" type="button" onclick="window.print()">
+                🖨️ Imprimir códigos QR
+            </button>
+        </section>
+
+        <section>
+            <h2>Beneficios del proyecto</h2>
+            <p><strong>¿Por qué este proyecto es viable?</strong></p>
+            <br>
+
+            <div class="beneficios">
+                <div class="beneficio">
+                    <h3>💰 Económico</h3>
+                    <p>Es económico, sin maquinaria costosa. Los materiales son accesibles y fáciles de conseguir.</p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>⚙️ Fácil de usar</h3>
+                    <p>Puede ser utilizado por cualquier persona sin conocimientos técnicos, solo escaneando el código QR.</p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>🏫 Uso escolar</h3>
+                    <p>Ideal para escuelas, ayuda a crear hábitos de separación y a mantener limpios los salones y patios.</p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>📊 Control</h3>
+                    <p>Permite llevar un control semanal de cuánto residuo se genera en cada contenedor.</p>
+                </div>
+
+                <div class="beneficio">
+                    <h3>🌱 Medio ambiente</h3>
+                    <p>Reduce la contaminación, aumenta el reciclaje y ayuda a cuidar el planeta desde la escuela.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Proyecto Integrador • TICs • Administración • Logística</p>
+    </footer>
+
+    <script>
+        // Aquí se guardan los registros del navegador.
+        let registros = JSON.parse(localStorage.getItem("registrosResiduos")) || [];
+
+        // Dirección donde está publicada la página.
+        const direccionPagina = "https://martinezbarbara059-pixel.github.io/ResiduoCero/";
+
+        function seleccionarContenedor(tipo) {
+            document.getElementById("contenedor").value = tipo;
+            document.getElementById("residuo").focus();
+        }
+
+        // Saber si una fecha pertenece a la semana actual.
+        function esDeEstaSemana(fecha) {
+            const hoy = new Date();
+            const inicioSemana = new Date(hoy);
+            const dia = (hoy.getDay() + 6) % 7;
+
+            inicioSemana.setDate(hoy.getDate() - dia);
+            inicioSemana.setHours(0, 0, 0, 0);
+
+            return new Date(fecha) >= inicioSemana;
+        }
+
+        function obtenerRegistrosSemana() {
+            return registros.filter(function(registro) {
+                return registro.fechaISO && esDeEstaSemana(registro.fechaISO);
+            });
+        }
+
+        // Guardar los cambios en el navegador.
+        function guardarDatos() {
+            localStorage.setItem("registrosResiduos", JSON.stringify(registros));
+        }
+
+        // Registrar un residuo cuando se envía el formulario.
+        document.getElementById("formulario").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const tipo = document.getElementById("contenedor").value;
+            const residuo = document.getElementById("residuo").value.trim();
+            const peso = Number(document.getElementById("peso").value);
+
+            if (residuo === "" || !Number.isFinite(peso) || peso <= 0 || peso > 50000) {
+                alert("Revisa los datos del registro.");
+                return;
+            }
+
+            const ahora = new Date();
+
+            const nuevoRegistro = {
+                fecha: ahora.toLocaleString("es-MX"),
+                fechaISO: ahora.toISOString(),
+                contenedor: tipo,
+                residuo: residuo,
+                peso: peso
+            };
+
+            registros.unshift(nuevoRegistro);
+            guardarDatos();
+
+            document.getElementById("formulario").reset();
+
+            const mensaje = document.getElementById("mensaje");
+            mensaje.textContent = "¡El residuo se registró correctamente!";
+            mensaje.style.display = "block";
+
+            actualizarResultados();
+        });
+
+        // Actualizar cantidades, porcentajes e historial.
+        function actualizarResultados() {
+            const registrosSemana = obtenerRegistrosSemana();
+
+            let organicos = 0;
+            let reciclables = 0;
+            let noReciclables = 0;
+
+            registrosSemana.forEach(function(registro) {
+                if (registro.contenedor === "Orgánicos") {
+                    organicos += Number(registro.peso);
+                } else if (registro.contenedor === "Inorgánicos Reciclables") {
+                    reciclables += Number(registro.peso);
+                } else if (registro.contenedor === "No Reciclables") {
+                    noReciclables += Number(registro.peso);
+                }
+            });
+
+            const total = organicos + reciclables + noReciclables;
+
+            document.getElementById("totalOrganico").textContent = (organicos / 1000).toFixed(2) + " kg";
+            document.getElementById("totalReciclable").textContent = (reciclables / 1000).toFixed(2) + " kg";
+            document.getElementById("totalNoReciclable").textContent = (noReciclables / 1000).toFixed(2) + " kg";
+
+            let porcentajeOrganico = 0;
+            let porcentajeReciclable = 0;
+            let porcentajeNoReciclable = 0;
+
+            if (total > 0) {
+                porcentajeOrganico = Math.round((organicos / total) * 100);
+                porcentajeReciclable = Math.round((reciclables / total) * 100);
+                porcentajeNoReciclable = Math.round((noReciclables / total) * 100);
+            }
+
+            document.getElementById("porcentajeOrganico").textContent = porcentajeOrganico + "%";
+            document.getElementById("porcentajeReciclable").textContent = porcentajeReciclable + "%";
+            document.getElementById("porcentajeNoReciclable").textContent = porcentajeNoReciclable + "%";
+
+            document.getElementById("barraOrganico").style.width = porcentajeOrganico + "%";
+            document.getElementById("barraReciclable").style.width = porcentajeReciclable + "%";
+            document.getElementById("barraNoReciclable").style.width = porcentajeNoReciclable + "%";
+
+            mostrarMayorCantidad(organicos, reciclables, noReciclables, total);
+            mostrarHistorial(registrosSemana);
+        }
+
+        // Mostrar cuál de los tres tipos de residuos tiene más peso.
+        function mostrarMayorCantidad(organicos, reciclables, noReciclables, total) {
+            const resultado = document.getElementById("resultadoMayor");
+
+            if (total === 0) {
+                resultado.textContent = "Todavía no hay registros esta semana.";
+                return;
+            }
+
+            const mayor = Math.max(organicos, reciclables, noReciclables);
+            const ganadores = [];
+
+            if (organicos === mayor) ganadores.push("orgánicos");
+            if (reciclables === mayor) ganadores.push("reciclables");
+            if (noReciclables === mayor) ganadores.push("no reciclables");
+
+            if (ganadores.length === 3) {
+                resultado.textContent = "Los tres tipos de residuos tienen la misma cantidad.";
+            } else if (ganadores.length === 2) {
+                resultado.textContent = "Hay la misma cantidad de residuos " + ganadores[0] + " y " + ganadores[1] + ".";
+            } else {
+                resultado.textContent = "El residuo que más se genera es el de tipo " + ganadores[0] + ".";
+            }
+        }
+
+        // Mostrar los registros de la semana en la tabla.
+        function mostrarHistorial(registrosSemana) {
+            const tabla = document.getElementById("historial");
+            tabla.innerHTML = "";
+
+            if (registrosSemana.length === 0) {
+                const fila = document.createElement("tr");
+                const celda = document.createElement("td");
+
+                celda.colSpan = 4;
+                celda.textContent = "Todavía no hay registros esta semana.";
+
+                fila.appendChild(celda);
+                tabla.appendChild(fila);
+                return;
+            }
+
+            registrosSemana.slice(0, 8).forEach(function(registro) {
+                const fila = document.createElement("tr");
+                const datos = [
+                    registro.fecha,
+                    registro.contenedor,
+                    registro.residuo,
+                    registro.peso + " g"
+                ];
+
+                datos.forEach(function(dato) {
+                    const celda = document.createElement("td");
+                    celda.textContent = dato;
+                    fila.appendChild(celda);
+                });
+
+                tabla.appendChild(fila);
+            });
+        }
+
+        // Borrar solamente los registros de la semana actual.
+        function reiniciarSemana() {
+            const respuesta = confirm("¿Quieres borrar los registros de esta semana?");
+
+            if (respuesta) {
+                registros = registros.filter(function(registro) {
+                    return !registro.fechaISO || !esDeEstaSemana(registro.fechaISO);
+                });
+
+                guardarDatos();
+                actualizarResultados();
+                alert("Los registros de esta semana se reiniciaron.");
+            }
+        }
+
+        // Revisar si la página se abrió desde uno de los códigos QR.
+        const parametros = new URLSearchParams(window.location.search);
+        const codigo = parametros.get("contenedor");
+
+        if (codigo === "Organicos") {
+            seleccionarContenedor("Orgánicos");
+        } else if (codigo === "Reciclables") {
+            seleccionarContenedor("Inorgánicos Reciclables");
+        } else if (codigo === "NoReciclables") {
+            seleccionarContenedor("No Reciclables");
+        }
+
+        // Crear los códigos QR para cada contenedor.
+        new QRCode(document.getElementById("qr1"), {
+            text: direccionPagina + "?contenedor=Organicos",
+            width: 200,
+            height: 200
+        });
+
+        new QRCode(document.getElementById("qr2"), {
+            text: direccionPagina + "?contenedor=Reciclables",
+            width: 200,
+            height: 200
+        });
+
+        new QRCode(document.getElementById("qr3"), {
+            text: direccionPagina + "?contenedor=NoReciclables",
+            width: 200,
+            height: 200
+        });
+
+        // Mostrar los datos cuando se abre la página.
+        actualizarResultados();
+    </script>
+
+</body>
+</html>
